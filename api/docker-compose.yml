@@ -1,0 +1,121 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.4-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: purrbook
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: purrbook
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U purrbook -d purrbook"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file: ./apps/api/.env
+    # dist/ is now at the image root — pnpm deploy flattened the workspace layout
+    command: sh -c "node dist/db/migrate.js && node dist/index.js"
+    ports:
+      - "${API_PORT:-3001}:3001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - uploads_data:/app/uploads
+    environment:
+      DATABASE_URL: postgresql://purrbook:${POSTGRES_PASSWORD}@postgres:5432/purrbook
+      REDIS_URL: redis://redis:6379
+      # Keep development mode so the Dev Mailbox and mock checkout are available
+      # for showcasing. Switch to production once PayMongo + Resend keys are live.
+      NODE_ENV: development
+      APP_BASE_URL: https://api.purrbook.online
+      CONSUMER_APP_URL: https://purrbook.online
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3001/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
+
+  consumer:
+    build:
+      context: ../purrbook
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_CONSUMER_API_URL:-https://api.purrbook.online/v1}
+    restart: unless-stopped
+    ports:
+      - "${CONSUMER_PORT:-3000}:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:3000/ || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  portal:
+    build:
+      context: ../purrbook-portal
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_PORTAL_API_URL:-https://api.purrbook.online/portal/v1}
+        NEXT_PUBLIC_CONSUMER_URL: ${NEXT_PUBLIC_CONSUMER_URL:-}
+    restart: unless-stopped
+    ports:
+      - "${PORTAL_PORT:-3002}:3002"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:3002/ || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  admin:
+    build:
+      context: ../purrbook-admin
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_ADMIN_API_URL:-https://api.purrbook.online/admin/v1}
+    restart: unless-stopped
+    ports:
+      - "${ADMIN_PORT:-3003}:3003"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:3003/ || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  postgres_data:
+  redis_data:
+  uploads_data:

@@ -1,0 +1,4 @@
+ALTER TABLE pets ADD COLUMN IF NOT EXISTS allergies text[] NOT NULL DEFAULT '{}';
+ALTER TABLE pets ADD COLUMN IF NOT EXISTS medical_conditions text[] NOT NULL DEFAULT '{}';
+ALTER TABLE pets ADD COLUMN IF NOT EXISTS past_surgeries text[] NOT NULL DEFAULT '{}';
+ALTER TABLE pets ADD COLUMN IF NOT EXISTS dietary_notes text;

@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* ─── Blue Professional Palette — Espial ─── */
+  --color-primary: #2179ec;
+  --color-primary-dim: #1557a8;
+  --color-primary-container: #4cadd0;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #001d3d;
+  --color-primary-fixed: #d4e8ff;
+  --color-primary-fixed-dim: #aac9f9;
+
+  --color-secondary: #4e6a8a;
+  --color-secondary-dim: #36526f;
+  --color-secondary-container: #d1e4f8;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #071e33;
+  --color-secondary-fixed: #d1e4f8;
+  --color-secondary-fixed-dim: #b5c8dc;
+
+  --color-tertiary: #2c7b98;
+  --color-tertiary-dim: #0d607b;
+  --color-tertiary-container: #b2f9ff;
+  --color-on-tertiary: #ffffff;
+  --color-on-tertiary-container: #003543;
+  --color-tertiary-fixed: #c4f9ff;
+  --color-tertiary-fixed-dim: #4cadd0;
+
+  --color-error: #ba1a1a;
+  --color-error-dim: #8c0000;
+  --color-error-container: #ffdad6;
+  --color-on-error: #ffffff;
+  --color-on-error-container: #410002;
+
+  --color-surface: #f8fbff;
+  --color-surface-dim: #d8e0e8;
+  --color-surface-bright: #f8fbff;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f0f7fe;
+  --color-surface-container: #eaf1f8;
+  --color-surface-container-high: #e4ebf2;
+  --color-surface-container-highest: #dee6ed;
+  --color-on-surface: #191c20;
+  --color-on-surface-variant: #43474e;
+
+  --color-background: #f8fbff;
+  --color-on-background: #191c20;
+
+  --color-outline: #73777f;
+  --color-outline-variant: #c3c7cf;
+
+  --color-inverse-surface: #2e3135;
+  --color-inverse-on-surface: #f0f0f4;
+  --color-inverse-primary: #99cbff;
+
+  --color-surface-tint: #2179ec;
+
+  /* Border radius */
+  --radius: 1rem;
+  --radius-lg: 2rem;
+  --radius-xl: 3rem;
+  --radius-full: 9999px;
+
+  /* Font families */
+  --font-headline: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Be Vietnam Pro", sans-serif;
+  --font-label: "Plus Jakarta Sans", sans-serif;
+}
+
+/* Dark mode — cool blue-tinted dark */
+.dark {
+  --color-background: #101418;
+  --color-surface: #181c20;
+  --color-surface-dim: #101418;
+  --color-surface-bright: #383c40;
+  --color-surface-container-lowest: #0b0f13;
+  --color-surface-container-low: #1c2024;
+  --color-surface-container: #202428;
+  --color-surface-container-high: #2b2f33;
+  --color-surface-container-highest: #363a3e;
+  --color-surface-variant: #40484f;
+  --color-on-surface: #e1e2e6;
+  --color-on-surface-variant: #bfc7cf;
+  --color-outline: #899299;
+  --color-outline-variant: #40484f;
+  --color-inverse-surface: #e1e2e6;
+  --color-inverse-on-surface: #2e3135;
+
+  --color-primary: #99cbff;
+  --color-primary-dim: #4cadd0;
+  --color-on-primary: #003258;
+  --color-primary-container: #004882;
+  --color-on-primary-container: #d4e8ff;
+  --color-primary-fixed: #d4e8ff;
+  --color-primary-fixed-dim: #99cbff;
+
+  --color-secondary: #b5c8dc;
+  --color-on-secondary: #1e3348;
+  --color-secondary-container: #354a60;
+  --color-on-secondary-container: #d1e4f8;
+  --color-secondary-fixed: #d1e4f8;
+  --color-secondary-fixed-dim: #b5c8dc;
+  --color-secondary-dim: #94a7ba;
+
+  --color-tertiary: #7ad4ef;
+  --color-tertiary-dim: #4cadd0;
+  --color-on-tertiary: #003544;
+  --color-tertiary-container: #004d62;
+  --color-on-tertiary-container: #b2f9ff;
+  --color-tertiary-fixed: #c4f9ff;
+  --color-tertiary-fixed-dim: #7ad4ef;
+
+  --color-error: #ffb4ab;
+  --color-error-dim: #e66054;
+  --color-on-error: #690005;
+  --color-error-container: #93000a;
+  --color-on-error-container: #ffdad6;
+
+  --color-surface-tint: #99cbff;
+}
+
+/* Utility classes — refined for blue professional */
+.glass-nav {
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+.glass-header {
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+.editorial-shadow {
+  box-shadow: 0 8px 32px rgba(33, 121, 236, 0.06);
+}
+
+.organic-radius {
+  border-radius: 2rem 1rem 2.5rem 1rem;
+}
+
+.material-symbols-outlined {
+  font-variation-settings:
+    "FILL" 0,
+    "wght" 400,
+    "GRAD" 0,
+    "opsz" 24;
+  vertical-align: middle;
+}

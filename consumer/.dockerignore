@@ -1,0 +1,37 @@
+# Build artefacts
+.next
+out
+
+# Dependencies (reinstalled inside Docker)
+node_modules
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Version control
+.git
+.gitignore
+
+# Docs and config not needed at build time
+README.md
+**/*.md
+Dockerfile
+.dockerignore
+
+# Test / lint artefacts
+coverage
+**/*.test.ts
+**/*.test.tsx
+**/*.spec.ts
+**/*.spec.tsx
+jest.config.*
+vitest.config.*
+
+# Editor / OS
+.DS_Store
+*.swp
+*.swo
+.vscode
+.idea
